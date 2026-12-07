@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Evoliq s.r.o. — Profesionální IT řešení a AI vývoj | Česká softwarová společnost",
-    "description": "Česká IT společnost specializující se na vývoj webových aplikací, mobilních aplikací, AI řešení a automatizaci procesů. Komplexní digitalizace vašeho podnikání s důrazem na kvalitu a inovace."
+    "title": "Evoliq — vývoj softwaru, AI řešení a automatizace",
+    "description": "Vyvíjíme webové a mobilní aplikace, AI řešení a software na míru. Pomáháme firmám s automatizací procesů, digitalizací a správou dokumentů."
   },
   "NavBar": {
     "services": "Služby",
@@ -540,6 +540,12 @@
         "fieldwork": "Práce v terénu",
         "errorRate": "Chybovost"
       }
+    },
+    "cta": {
+      "title": "Zjistěte, jak může AI Control pomoci vašim auditům",
+      "desc": "Probereme váš auditní proces a možnosti jeho digitalizace.",
+      "demo": "Kontaktujte nás",
+      "moreInfo": "Více o AI Control"
     }
   },
   "LabsCommon": {
@@ -742,5 +748,20 @@
     "publishedOn": "Vydáno 16. listopadu 2026",
     "releaseLink": "Získat aplikaci v1.0.0",
     "notesLink": "Podrobný přehled vydání"
+  },
+  "Seo": {
+    "imageAlt": "Evoliq — software a AI řešení na míru",
+    "services": {
+      "title": "Audity BOZP, PO a kvality | Evoliq",
+      "description": "Nezávazné audity bezpečnosti práce, požární ochrany a kvality. Zmapujeme rizika, připravíme doporučení a navrhneme další postup pro vaši firmu."
+    },
+    "aiControl": {
+      "title": "AI Control — správa auditů s podporou AI | Evoliq",
+      "description": "AI Control propojuje plánování auditů, checklisty, kvalifikace auditorů, zprávy a správu certifikací v jedné platformě s podporou umělé inteligence."
+    },
+    "caseStudy": {
+      "title": "AI Control — případová studie interních auditů | Evoliq",
+      "description": "Porovnání tradičního interního auditu s AI Control: plánování, checklisty, realizace, reporting a nápravná opatření v jednom přehledu."
+    }
   }
 }

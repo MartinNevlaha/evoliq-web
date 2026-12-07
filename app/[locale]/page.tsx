@@ -1,5 +1,5 @@
-"use client";
-import React from 'react';
+import { setRequestLocale } from 'next-intl/server';
+import { createPageMetadata, validatePageLocale } from '@/lib/seo';
 import NavBar from '@/components/sections/NavBar';
 import Hero from '@/components/sections/Hero';
 import Services from '@/components/sections/Services';
@@ -9,9 +9,14 @@ import { About } from '@/components/sections/About';
 import { Footer } from '@/components/sections/Footer';
 import CookieConsent from '@/components/common/CookieConsent';
 
-export default function Page(){
-  // Note: Schemas should ideally be localized too, but for briefness using basics or passing props
-  // For now keeping simpler page structure
+type PageProps = {params: Promise<{locale:string}>};
+
+export async function generateMetadata({params}: PageProps) {
+  return createPageMetadata(validatePageLocale((await params).locale), '');
+}
+
+export default async function Page({params}:PageProps){
+  setRequestLocale(validatePageLocale((await params).locale));
   
   return (
     <>

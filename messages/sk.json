@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Evoliq s.r.o. — Profesionálne IT riešenia a AI vývoj | Česká softvérová spoločnosť",
-    "description": "Česká IT spoločnosť špecializujúca sa na vývoj webových aplikácií, mobilných aplikácií, AI riešení a automatizáciu procesov. Komplexná digitalizácia vášho podnikania s dôrazom na kvalitu a inovácie."
+    "title": "Evoliq — vývoj softvéru, AI riešenia a automatizácia",
+    "description": "Vyvíjame webové a mobilné aplikácie, AI riešenia a softvér na mieru. Pomáhame firmám s automatizáciou procesov, digitalizáciou a správou dokumentov."
   },
   "NavBar": {
     "services": "Služby",
@@ -540,6 +540,12 @@
         "fieldwork": "Práca v teréne",
         "errorRate": "Chybovosť"
       }
+    },
+    "cta": {
+      "title": "Zistite, ako môže AI Control pomôcť vašim auditom",
+      "desc": "Prejdeme váš auditný proces a možnosti jeho digitalizácie.",
+      "demo": "Kontaktujte nás",
+      "moreInfo": "Viac o AI Control"
     }
   },
   "LabsCommon": {
@@ -742,5 +748,20 @@
     "publishedOn": "Vydané 16. novembra 2026",
     "releaseLink": "Získať aplikáciu v1.0.0",
     "notesLink": "Podrobný prehľad vydania"
+  },
+  "Seo": {
+    "imageAlt": "Evoliq — softvér a AI riešenia na mieru",
+    "services": {
+      "title": "Audity BOZP, PO a kvality | Evoliq",
+      "description": "Nezáväzné audity bezpečnosti práce, požiarnej ochrany a kvality. Zmapujeme riziká, pripravíme odporúčania a navrhneme ďalší postup pre vašu firmu."
+    },
+    "aiControl": {
+      "title": "AI Control — správa auditov s podporou AI | Evoliq",
+      "description": "AI Control prepája plánovanie auditov, checklisty, kvalifikácie audítorov, správy a správu certifikácií v jednej platforme s podporou umelej inteligencie."
+    },
+    "caseStudy": {
+      "title": "AI Control — prípadová štúdia interných auditov | Evoliq",
+      "description": "Porovnanie tradičného interného auditu s AI Control: plánovanie, checklisty, realizácia, reporting a nápravné opatrenia v jednom prehľade."
+    }
   }
 }

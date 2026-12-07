@@ -13,7 +13,7 @@ export function Products(){
   const [selectedImage, setSelectedImage] = React.useState<{src:string; alt:string} | null>(null);
   
   return (
-    <section id="products" className="mx-auto max-w-6xl px-4 py-20">
+    <section id="products" className="mx-auto max-w-6xl overflow-x-clip px-4 py-20">
       <AnimatePresence>
         {selectedImage && <ImageModal src={selectedImage.src} alt={selectedImage.alt} onClose={()=>setSelectedImage(null)}/>}
       </AnimatePresence>

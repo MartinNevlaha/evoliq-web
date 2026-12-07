@@ -4,6 +4,7 @@ import {NextIntlClientProvider} from 'next-intl';
 import {getMessages} from 'next-intl/server';
 import {notFound} from 'next/navigation';
 import {routing} from '@/i18n/routing';
+import { SITE_ORIGIN, BRAND_IMAGE, validatePageLocale, serializeJsonLd } from '@/lib/seo';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -15,103 +16,19 @@ export const viewport: Viewport = {
   ],
 };
 
-export async function generateMetadata({params}: {params: {locale: string}}): Promise<Metadata> {
+export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params;
-  const t = await getMessages({locale});
-  const metadata = (t as any).Metadata;
-
+  const validLocale = validatePageLocale(locale);
+  const messages = await getMessages({locale: validLocale});
+  const metadata = messages.Metadata as {title:string;description:string};
   return {
-    metadataBase: new URL('https://evoliq.cz'),
-    title: {
-      default: metadata.title,
-      template: '%s | Evoliq s.r.o.'
-    },
+    metadataBase: new URL(SITE_ORIGIN),
+    title: {default:metadata.title,template:'%s | Evoliq s.r.o.'},
     description: metadata.description,
-    keywords: [
-      'Evoliq',
-      'Evoliq s.r.o.',
-      'IT řešení Česko', // TODO: Localize keywords if needed
-      'vývoj webových aplikací',
-      'mobilní aplikace',
-      'AI vývoj',
-      'umělá inteligence',
-      'automatizace procesů',
-      'digitalizace',
-      'software na míru',
-      'Next.js vývoj',
-      'React aplikace',
-      'TypeScript',
-      'audit software',
-      'AI-Control',
-      'ISO certifikace software',
-      'compliance software',
-      'GDPR řešení',
-      'česká softwarová firma',
-      'IT konzultace'
-    ],
-    authors: [{ name: 'Evoliq s.r.o.' }],
-    creator: 'Evoliq s.r.o.',
-    publisher: 'Evoliq s.r.o.',
-    
-    // Open Graph
-    openGraph: {
-      type: 'website',
-      locale: locale === 'cs' ? 'cs_CZ' : (locale === 'sk' ? 'sk_SK' : 'en_US'),
-      url: 'https://evoliq.cz',
-      siteName: 'Evoliq s.r.o.',
-      title: metadata.title,
-      description: metadata.description,
-      images: [
-        {
-          url: '/og-image.png',
-          width: 1200,
-          height: 630,
-          alt: 'Evoliq s.r.o. — IT řešení na míru',
-          type: 'image/png',
-        }
-      ],
-    },
-    
-    // Twitter Card
-    twitter: {
-      card: 'summary_large_image',
-      title: metadata.title,
-      description: metadata.description,
-      images: ['/og-image.png'],
-      creator: '@evoliq',
-    },
-    
-    // Robots
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
-    
-    // Verification
-    verification: {
-      google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || 's-ASQ9Xk8RyL781u85FtENLjytCgHR8nQ6wXCjRPArQ',
-    },
-    
-    // Alternates
-    alternates: {
-      canonical: 'https://evoliq.cz',
-      languages: {
-        'cs-CZ': 'https://evoliq.cz/cs',
-        'sk-SK': 'https://evoliq.cz/sk',
-        'en-US': 'https://evoliq.cz/en',
-      },
-    },
-    
-    // Other
-    category: 'technology',
-    classification: 'Business',
+    authors:[{name:'Evoliq s.r.o.'}],creator:'Evoliq s.r.o.',publisher:'Evoliq s.r.o.',
+    robots:{index:true,follow:true,googleBot:{index:true,follow:true,'max-video-preview':-1,'max-image-preview':'large','max-snippet':-1}},
+    verification:{google:process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || 's-ASQ9Xk8RyL781u85FtENLjytCgHR8nQ6wXCjRPArQ'},
+    category:'technology',
   };
 }
 
@@ -136,9 +53,10 @@ export default async function LocaleLayout({
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${SITE_ORIGIN}/#organization`,
     name: 'Evoliq s.r.o.',
-    url: 'https://evoliq.cz',
-    logo: 'https://evoliq.cz/logo.png',
+    url: SITE_ORIGIN,
+    logo: BRAND_IMAGE,
     description: (messages as any).Metadata.description,
     address: {
       '@type': 'PostalAddress',
@@ -163,7 +81,7 @@ export default async function LocaleLayout({
         <link rel="manifest" href="/manifest.json" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
       </head>
       <body>
