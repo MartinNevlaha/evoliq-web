@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Evoliq s.r.o. — Professional IT Solutions & AI Development | Czech Software Company",
-    "description": "Czech IT company specializing in web application development, mobile apps, AI solutions, and process automation. Comprehensive digitization of your business with a focus on quality and innovation."
+    "title": "Evoliq — Custom Software, AI Solutions and Automation",
+    "description": "We build web and mobile applications, AI solutions and custom software. We help businesses automate processes, digitize workflows and manage documents."
   },
   "NavBar": {
     "services": "Services",
@@ -540,6 +540,12 @@
         "fieldwork": "Fieldwork",
         "errorRate": "Error Rate"
       }
+    },
+    "cta": {
+      "title": "Explore how AI Control can support your audits",
+      "desc": "Discuss your audit process and the options for digitizing it.",
+      "demo": "Contact us",
+      "moreInfo": "More about AI Control"
     }
   },
   "LabsCommon": {
@@ -742,5 +748,20 @@
     "publishedOn": "Released 16 November 2026",
     "releaseLink": "Get application v1.0.0",
     "notesLink": "Detailed release notes"
+  },
+  "Seo": {
+    "imageAlt": "Evoliq — custom software and AI solutions",
+    "services": {
+      "title": "Occupational Safety, Fire Protection and Quality Audits | Evoliq",
+      "description": "Non-binding occupational safety, fire protection and quality audits. We map risks, provide recommendations and suggest the next steps for your business."
+    },
+    "aiControl": {
+      "title": "AI Control — AI-Assisted Audit Management | Evoliq",
+      "description": "AI Control brings audit planning, checklists, auditor qualifications, reports and certification management together in one AI-assisted platform."
+    },
+    "caseStudy": {
+      "title": "AI Control — Internal Audit Case Study | Evoliq",
+      "description": "Compare a traditional internal audit with AI Control: planning, checklists, execution, reporting and corrective actions in one overview."
+    }
   }
 }

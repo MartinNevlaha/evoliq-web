@@ -6,7 +6,9 @@ export const routing = defineRouting({
   locales: ['cs', 'en', 'sk'],
  
   // Used when no locale matches
-  defaultLocale: 'cs'
+  defaultLocale: 'cs',
+  // Canonical language links are emitted consistently in page HTML and sitemap.
+  alternateLinks: false
 });
  
 // Lightweight wrappers around Next.js' navigation APIs

@@ -42,16 +42,16 @@ for (const locale of locales) {
       assert.ok(!html.includes('Coming soon / Již brzy / Už čoskoro'));
       assert.ok(html.includes(`href="/${locale}/labs"`), 'localized Labs navigation');
       const links = tags(html, 'link');
-      assert.ok(links.some(link => link.rel === 'canonical' && link.href === `https://evoliq.cz/${locale}${route}`));
+      assert.ok(links.some(link => link.rel === 'canonical' && link.href === `https://www.evoliq.cz/${locale}${route}`));
       for (const [lang, code] of [['cs-CZ', 'cs'], ['sk-SK', 'sk'], ['en-US', 'en']]) {
-        assert.ok(links.some(link => link.rel === 'alternate' && link.hrefLang === lang && link.href === `https://evoliq.cz/${code}${route}`));
+        assert.ok(links.some(link => link.rel === 'alternate' && link.hrefLang === lang && link.href === `https://www.evoliq.cz/${code}${route}`));
       }
       const meta = tags(html, 'meta');
       assert.ok(meta.some(tag => tag.name === 'description' && tag.content === copy.metadataDescription));
-      assert.ok(meta.some(tag => tag.property === 'og:url' && tag.content === `https://evoliq.cz/${locale}${route}`));
+      assert.ok(meta.some(tag => tag.property === 'og:url' && tag.content === `https://www.evoliq.cz/${locale}${route}`));
       assert.ok(meta.some(tag => tag.name === 'twitter:card' && tag.content === 'summary_large_image'));
       const schemas = [...html.matchAll(/<script\b[^>]*\btype="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(([, json]) => JSON.parse(json));
-      const researchSchema = schemas.find(schema => JSON.stringify(schema).includes(`https://evoliq.cz/${locale}${route}`));
+      const researchSchema = schemas.find(schema => JSON.stringify(schema).includes(`https://www.evoliq.cz/${locale}${route}`));
       assert.ok(researchSchema, 'localized research JSON-LD');
       assert.ok(JSON.stringify(researchSchema).includes(released[locale]), 'released model status in JSON-LD');
       assert.ok(!JSON.stringify(researchSchema).includes('"offers"'), 'no sales or availability offer');
@@ -87,6 +87,6 @@ test('sitemap contains every localized Labs page', async () => {
   assert.equal(response.status, 200);
   const xml = await response.text();
   for (const locale of locales) {
-    for (const route of routes) assert.ok(xml.includes(`<loc>https://evoliq.cz/${locale}${route}</loc>`));
+    for (const route of routes) assert.ok(xml.includes(`<loc>https://www.evoliq.cz/${locale}${route}</loc>`));
   }
 });

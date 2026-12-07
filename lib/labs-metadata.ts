@@ -4,12 +4,13 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { unflattenRelease } from "@/lib/unflatten-release";
+import { SITE_ORIGIN, pageAlternates } from "@/lib/seo";
 
 export type LabsLocale = (typeof routing.locales)[number];
 export type LabsRoute = "/labs" | "/labs/unflatten-w";
 export type LabsNamespace = "Labs" | "UnflattenW";
 
-const siteUrl = "https://evoliq.cz";
+const siteUrl = SITE_ORIGIN;
 const imageUrl = `${siteUrl}/logo-evoliq-dark.png`;
 
 const languageTags: Record<LabsLocale, string> = {
@@ -57,15 +58,7 @@ export async function createLabsMetadata(
     title: { absolute: title },
     description,
     keywords: t.raw("metadataKeywords") as string[],
-    alternates: {
-      canonical,
-      languages: Object.fromEntries(
-        routing.locales.map((language) => [
-          languageTags[language],
-          labsUrl(language, route),
-        ]),
-      ),
-    },
+    alternates: pageAlternates(locale, route),
     openGraph: {
       type: route === "/labs" ? "website" : "article",
       title,

@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl';
 
 export default function Services() {
   const t = useTranslations('Services');
+  const navigation = useTranslations('NavBar');
 
   // Helper to get arrays from translation messages
   // This avoids TypeScript errors when accessing array indices dynamically if not properly typed
@@ -172,7 +173,7 @@ export default function Services() {
              {t('cta')}
            </p>
            <a href="#contact" className="inline-flex items-center justify-center px-8 py-3 text-base font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-full transition-colors md:text-lg shadow-lg hover:shadow-indigo-500/25">
-             {t('type') === 'Services' ? 'Contact Us' : 'Kontaktujte nás'} 
+             {navigation('contactUs')}
              <ArrowRight className="ml-2 h-5 w-5"/>
            </a>
         </motion.div>
