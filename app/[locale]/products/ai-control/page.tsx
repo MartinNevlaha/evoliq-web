@@ -15,7 +15,12 @@ export default async function Page({params}:PageProps) {
     getTranslations({locale,namespace:'Seo.aiControl'}),
     getTranslations({locale,namespace:'AIControl'}),
   ]);
-  const features = product.raw('features') as Record<string,{title:string}>;
+  const features = product.raw('features') as Record<string, unknown>;
+  const featureNames = Object.values(features)
+    .filter((feature): feature is {title:string} =>
+      typeof feature === 'object' && feature !== null && 'title' in feature &&
+      typeof feature.title === 'string' && feature.title.trim().length > 0)
+    .map(feature => feature.title);
   const productSchema = {
     '@context':'https://schema.org',
     '@type':'SoftwareApplication',
@@ -28,7 +33,7 @@ export default async function Page({params}:PageProps) {
     operatingSystem:'Web Browser',
     provider:{'@type':'Organization','@id':`${SITE_ORIGIN}/#organization`,name:'Evoliq s.r.o.',url:SITE_ORIGIN},
     description:seo('description'),
-    featureList:Object.values(features).map(feature=>feature.title),
+    featureList:featureNames,
     screenshot:`${SITE_ORIGIN}/audit-plan.png`,
   };
   return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(productSchema)}} /><AIControlPage /></>;

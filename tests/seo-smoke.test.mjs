@@ -51,7 +51,7 @@ for (const [locale, language] of Object.entries(locales)) {
       const schemas=[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(([,s])=>JSON.parse(s));
       const org=schemas.find(x=>x['@type']==='Organization');assert.ok(org);assert.equal(org.url,origin);assert.ok(org.logo.startsWith(origin));assets.add(org.logo);
       assert.ok(!schemas.some(s=>JSON.stringify(s).includes('https://evoliq.cz')),'schema uses final origin');
-      if(route==='/products/ai-control') {const s=schemas.find(x=>x['@type']==='SoftwareApplication');assert.equal(s.inLanguage,language);assert.ok(!s.offers,'no unsupported free-price or expired preorder claims');assert.equal(s.url,origin+path);}
+      if(route==='/products/ai-control') {const s=schemas.find(x=>x['@type']==='SoftwareApplication');assert.equal(s.inLanguage,language);assert.ok(!s.offers,'no unsupported free-price or expired preorder claims');assert.equal(s.url,origin+path);assert.ok(s.featureList.length>0&&s.featureList.every(x=>typeof x==='string'&&x.trim().length>0),'feature list contains only real translated feature names');}
       if(route.includes('case-study')) {const s=schemas.find(x=>x['@type']==='Article');assert.equal(s.inLanguage,language);assert.equal(s.url,origin+path);}
     });
   }
